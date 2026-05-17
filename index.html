@@ -1,0 +1,277 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>JavaGoat OpenCode Setup</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: #fdfdfd;
+  color: #000000;
+  line-height: 1.4;
+}
+
+.container {
+  width: 100%;
+  margin: 0;
+  padding: 10px; /* Minimal padding to use full width */
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 35px 15px;
+  background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+  border-radius: 15px;
+  color: white;
+  box-shadow: 0 4px 15px rgba(0,114,255,0.3);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 42px; /* Large font */
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* TELEGRAM BUTTON */
+.buttons {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.btn {
+  width: 100%;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 20px;
+  transition: 0.2s;
+  background: #0088cc;
+  color: white;
+  gap: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* CARD SYSTEM */
+.card {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  border: 2px solid #eee;
+}
+
+/* Section Colors */
+.card-update { border-left: 8px solid #ff4757; }
+.card-deps { border-left: 8px solid #ffa502; }
+.card-ver { border-left: 8px solid #2ed573; }
+.card-inst { border-left: 8px solid #3742fa; }
+.card-env { border-left: 8px solid #8e44ad; }
+.card-run { border-left: 8px solid #2f3542; }
+
+.title {
+  font-size: 22px; /* Increased size */
+  font-weight: 800;
+  margin-bottom: 15px;
+  color: #2f3542;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* COPY BOX */
+.copy-box {
+  background: #f1f2f6;
+  padding: 20px 15px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  position: relative;
+  border: 1px solid #dfe4ea;
+}
+
+.copy-btn {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  background: #2f3542;
+  border: none;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  z-index: 10;
+}
+
+pre {
+  margin: 0;
+  font-family: 'Courier New', monospace;
+  font-size: 18px; /* Large and bold for mobile */
+  font-weight: 700;
+  color: #000;
+  white-space: pre-wrap;
+  word-break: break-all;
+  padding-top: 25px; /* Space for the button */
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  font-size: 16px;
+  color: #57606f;
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 800px;
+    margin: 20px auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>JavaGoat</h1>
+    <div class="buttons">
+      <a href="https://t.me/javagoat" class="btn">
+        <svg width="28" viewBox="0 0 24 24" fill="white">
+          <path d="M9.9 16.2l-.4 4c.6 0 .8-.3 1.1-.6l2.6-2.5 5.3 3.9c1 .6 1.7.3 2-.9l3.7-17.3h0c.4-1.6-.6-2.3-1.6-1.9L1.2 9.6C-.3 10.2-.3 11 1 11.4l5.6 1.7L19.5 5.6c.6-.4 1.2-.2.8.2"></path>
+        </svg>
+        JOIN @JAVAGOAT
+      </a>
+    </div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="card card-update">
+    <div class="title">🚀 STEP 1: PREPARE TERMUX</div>
+    <div class="copy-box">
+      <button class="copy-btn" onclick="copy(this)">COPY</button>
+      <pre>pkg update &amp;&amp; pkg upgrade -y</pre>
+    </div>
+    <div class="copy-box">
+      <button class="copy-btn" onclick="copy(this)">COPY</button>
+      <pre>pkg install proot-distro -y</pre>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="card card-deps">
+    <div class="title">📁 STEP 2: UBUNTU & STORAGE</div>
+    <div class="copy-box">
+      <button class="copy-btn" onclick="copy(this)">COPY</button>
+      <pre>termux-setup-storage</pre>
+    </div>
+    <div class="copy-box">
+      <button class="copy-btn" onclick="copy(this)">COPY</button>
+      <pre>proot-distro install ubuntu</pre>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="card card-ver">
+    <div class="title">🔗 STEP 3: LOGIN TO LINUX</div>
+    <div class="copy-box">
+      <button class="copy-btn" onclick="copy(this)">COPY</button>
+      <pre>proot-distro login ubuntu --bind /storage/emulated/0:/mobile_storage</pre>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="card card-inst">
+    <div class="title">⚙️ STEP 4: INSTALL NODEJS</div>
+    <div class="copy-box">
+      <button class="copy-btn" onclick="copy(this)">COPY</button>
+      <pre>apt update &amp;&amp; apt upgrade -y</pre>
+    </div>
+    <div class="copy-box">
+      <button class="copy-btn" onclick="copy(this)">COPY</button>
+      <pre>apt install curl -y</pre>
+    </div>
+    <div class="copy-box">
+      <button class="copy-btn" onclick="copy(this)">COPY</button>
+      <pre>curl -fsSL https://deb.nodesource.com/setup_20.x | bash -</pre>
+    </div>
+    <div class="copy-box">
+      <button class="copy-btn" onclick="copy(this)">COPY</button>
+      <pre>apt install -y nodejs</pre>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="card card-env">
+    <div class="title">🤖 STEP 5: INSTALL OPENCODE</div>
+    <div class="copy-box">
+      <button class="copy-btn" onclick="copy(this)">COPY</button>
+      <pre>npm i -g opencode-ai</pre>
+    </div>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="card card-run">
+    <div class="title">✨ STEP 6: RUN IN PHONE STORAGE</div>
+    <div class="copy-box">
+      <button class="copy-btn" onclick="copy(this)">COPY</button>
+      <pre>cd /mobile_storage/Download</pre>
+    </div>
+    <div class="copy-box">
+      <button class="copy-btn" onclick="copy(this)">COPY</button>
+      <pre>mkdir AI_Projects &amp;&amp; cd AI_Projects</pre>
+    </div>
+    <div class="copy-box">
+      <button class="copy-btn" onclick="copy(this)">COPY</button>
+      <pre>opencode-ai</pre>
+    </div>
+  </div>
+
+  <div class="footer">
+    © All Rights Reserved JavaGoat
+  </div>
+
+</div>
+
+<script>
+function copy(btn){
+  const pre = btn.nextElementSibling;
+  const text = pre.innerText;
+  
+  navigator.clipboard.writeText(text).then(() => {
+    const originalText = btn.innerText;
+    btn.innerText = "DONE!";
+    btn.style.background = "#2ed573";
+    
+    setTimeout(() => {
+      btn.innerText = originalText;
+      btn.style.background = "#2f3542";
+    }, 1500);
+  }).catch(err => {
+    alert("Error copying text");
+  });
+}
+</script>
+
+</body></html>
